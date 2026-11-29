@@ -14,9 +14,9 @@ const escapeXml = (text: string) =>
 const QuizWatermark: React.FC<QuizWatermarkProps> = ({ name, detail }) => {
   // Dark fill reads on white cards; the pale outline keeps it readable on the dark code blocks.
   const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="210">
-    <g transform="rotate(-24 200 105)" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#1e1b4b" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1" paint-order="stroke">
-      <text x="200" y="98" font-size="34" font-weight="700">${escapeXml(name)}</text>
-      <text x="200" y="128" font-size="17" font-weight="600">${escapeXml(detail)}</text>
+    <g transform="rotate(-24 200 105)" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#1e1b4b" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" paint-order="stroke">
+      <text x="200" y="100" font-size="22" font-weight="700">${escapeXml(name)}</text>
+      <text x="200" y="121" font-size="12" font-weight="600">${escapeXml(detail)}</text>
     </g>
   </svg>`;
 
