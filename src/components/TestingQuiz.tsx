@@ -92,8 +92,16 @@ const TestingQuiz: React.FC<TestingQuizProps> = ({
       });
       const data = await response.json().catch(() => null);
       if (!response.ok) {
+        // 401: the login ran out. Keep the answers so the student can log in again and retry.
+        if (response.status === 401) {
+          setSubmitError({
+            message: 'Your login expired. Do not close this page: open the site in a new tab, log in there (do not start a new test), then come back here and press Try again.',
+            final: false,
+          });
+          return;
+        }
         // 409: already submitted or expired, nothing to retry.
-        const final = response.status === 409 || response.status === 401 || response.status === 403;
+        const final = response.status === 409 || response.status === 403;
         if (final) QuizStorageManager.clearSession('testing');
         setSubmitError({ message: data?.error ?? `Submitting failed (${response.status}).`, final });
         return;

@@ -1,6 +1,6 @@
 // app/api/auth/route.ts
 import { NextRequest, NextResponse } from 'next/server';
-import { loginUser } from '@/lib/auth';
+import { AUTH_COOKIE, authCookieOptions, loginUser } from '@/lib/auth';
 
 export async function POST(request: NextRequest) {
   try {
@@ -30,13 +30,7 @@ export async function POST(request: NextRequest) {
     });
 
     // Set auth token as httpOnly cookie
-    response.cookies.set('auth-token', result.token!, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      maxAge: 60 * 60 * 24,
-      path: "/"
-    });
+    response.cookies.set(AUTH_COOKIE, result.token!, authCookieOptions);
 
     return response;
   } catch (error) {

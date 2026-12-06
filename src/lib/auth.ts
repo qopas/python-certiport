@@ -31,6 +31,17 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
   return bcrypt.compare(password, hash);
 }
 
+export const AUTH_COOKIE = 'auth-token';
+
+// The cookie lives as long as the token, so an expired login is never sent at all.
+export const authCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'strict' as const,
+  maxAge: 60 * 60 * 24,
+  path: '/',
+};
+
 // Generate JWT token
 export function generateToken(user: User): string {
   return jwt.sign(
