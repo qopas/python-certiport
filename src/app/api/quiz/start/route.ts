@@ -4,6 +4,7 @@ import { readJson, withUser } from '@/lib/api/http';
 import { badRequest, forbidden } from '@/lib/api/errors';
 import { AUTH_COOKIE, authCookieOptions, generateToken, getUserById } from '@/lib/auth';
 import { getQuizModeConfig } from '@/lib/quiz-mode-config';
+import { quizQuestions } from '@/lib/questions';
 import { pickQuestions, startTestingSession } from '@/lib/quiz/testing-session';
 
 // Testing: a server-side attempt; the browser gets the questions without answer keys.
@@ -26,7 +27,8 @@ export const POST = withUser(async (request, user) => {
       mode,
       config: getQuizModeConfig('training'),
       sessionId: `training-${Date.now()}-${randomInt(1e9)}`,
-      questions: pickQuestions(),
+      // Training goes through the whole bank, shuffled, so students can practise every question.
+      questions: pickQuestions(quizQuestions.length),
       timeLimit: null,
     });
   }
